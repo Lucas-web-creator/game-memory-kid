@@ -1,0 +1,315 @@
+/* ==========================================================================
+   PALETA BRINQUEDO / TOY STORE
+   ========================================================================== */
+:root {
+  --bg-primary: #38bdf8;        /* Azul Nuvem */
+  --panel-bg: #fef08a;         /* Amarelo Lúdico */
+  --card-back: #f43f5e;         /* Vermelho Vivo */
+  --card-front: #ffffff;
+  
+  --accent-blue: #0284c7;
+  --accent-yellow: #eab308;
+  --accent-green: #22c55e;
+  --accent-purple: #a855f7;
+  
+  --text-dark: #1e293b;
+  --border-thick: 4px solid #0f172a;
+  --radius-toy: 18px;
+  
+  --font-fun: 'Fredoka One', cursive, sans-serif;
+  --font-body: 'Nunito', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  background-image: 
+    radial-gradient(circle at 10% 20%, #7dd3fc 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, #fef08a 0%, transparent 20%);
+}
+
+.app-wrapper {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Header & Painel */
+.game-header {
+  background: var(--panel-bg);
+  border: var(--border-thick);
+  border-radius: var(--radius-toy);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 8px 0 #0f172a;
+}
+
+.game-title {
+  font-family: var(--font-fun);
+  text-align: center;
+  font-size: 2.2rem;
+  color: #0284c7;
+  text-shadow: 2px 2px 0px #fff, 4px 4px 0px #0f172a;
+  letter-spacing: 1px;
+}
+
+/* Barra de Configuração */
+.setup-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.control-group select {
+  font-family: var(--font-body);
+  font-weight: 900;
+  background: #fff;
+  border: 3px solid #0f172a;
+  border-radius: 12px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+
+/* Botões Estilo 3D Toy */
+.btn {
+  font-family: var(--font-fun);
+  font-size: 1.1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 14px;
+  border: 3px solid #0f172a;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.primary-btn {
+  background: var(--accent-green);
+  color: #fff;
+  box-shadow: 0 5px 0 #0f172a;
+  text-shadow: 1px 1px 0 #0f172a;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #0f172a;
+}
+
+.primary-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0f172a;
+}
+
+/* Banner de Turno */
+.turn-banner {
+  background: var(--accent-purple);
+  color: #fff;
+  font-family: var(--font-fun);
+  text-align: center;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 3px solid #0f172a;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 0 #0f172a;
+  animation: pulse 1.5s infinite alternate;
+}
+
+/* HUD */
+.hud-panel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.stat-card {
+  background: #fff;
+  border: 3px solid #0f172a;
+  border-radius: 12px;
+  padding: 0.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 0 #0f172a;
+}
+
+.stat-card.active-turn {
+  background: #a7f3d0;
+  transform: scale(1.05);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.stat-value {
+  font-family: var(--font-fun);
+  font-size: 1.4rem;
+  color: var(--text-dark);
+}
+
+/* Tabuleiro */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  perspective: 1000px;
+}
+
+/* Cartas Estilo Bloco de Montar */
+.card {
+  aspect-ratio: 1 / 1;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover {
+  transform: scale(1.04);
+}
+
+.card.flipped, .card.matched {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-toy);
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: var(--border-thick);
+  box-shadow: 0 6px 0 #0f172a;
+}
+
+.card-back {
+  background: var(--card-back);
+  color: #fff;
+  font-family: var(--font-fun);
+  font-size: 2rem;
+}
+
+.card-back::after {
+  content: '★';
+  color: #fef08a;
+  font-size: 2.2rem;
+}
+
+.card-front {
+  background: var(--card-front);
+  transform: rotateY(180deg);
+  font-size: 2.8rem;
+  user-select: none;
+}
+
+/* Animação quando acerta o par */
+.card.matched .card-front {
+  background: #bbf7d0;
+  animation: popMatch 0.5s ease forwards;
+}
+
+/* Animação de erro (Shake) */
+.card.shake {
+  animation: shakeError 0.4s ease;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-overlay.hidden { display: none; }
+
+.modal-content {
+  background: var(--panel-bg);
+  border: var(--border-thick);
+  border-radius: var(--radius-toy);
+  padding: 2rem;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 0 #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-content h2 {
+  font-family: var(--font-fun);
+  font-size: 2rem;
+  color: #0284c7;
+}
+
+.final-stats {
+  background: #fff;
+  border: 3px solid #0f172a;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: left;
+}
+
+/* Keyframes de Animações */
+@keyframes popMatch {
+  0% { transform: rotateY(180deg) scale(1); }
+  50% { transform: rotateY(180deg) scale(1.15); }
+  100% { transform: rotateY(180deg) scale(1); }
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.02); }
+}
+
+.bounce-in {
+  animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.hidden { display: none !important; }
